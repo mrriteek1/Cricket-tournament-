@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LPL — Premium Mobile Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700;800;900&family=Noto+Sans+Devanagari:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0d47a1; --red:#c62828; --gold:#f1d17b; --white:#ffffff; --bg1:#01102b; --bg2:#061d47;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100vh; color:#0a1b3d; background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  font-family:'Noto Sans Devanagari',system-ui,sans-serif; display:flex; justify-content:center; align-items:flex-start; padding:10px;
+}
+.shell{width:100%;max-width:420px;background:linear-gradient(160deg,#ffffff,#f3f7ff);border-radius:18px;overflow:hidden;box-shadow:0 0 20px rgba(0,0,0,.3)}
+.header{background:linear-gradient(120deg,var(--blue),var(--red));color:#fff;text-align:center;padding:16px 10px;border-bottom:3px solid var(--gold)}
+.logo-ring{width:80px;height:80px;margin:0 auto 8px;border-radius:50%;background:conic-gradient(from 0deg,#ffd86b,#fffbe0,#ffd86b);padding:2px;box-shadow:0 0 12px rgba(212,175,55,.6)}
+.logo-hole{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#041a3a}
+.logo-hole img{width:100%;height:100%;object-fit:cover}
+.title{font-family:'Rajdhani',sans-serif;font-weight:900;font-size:18pt;margin:4px 0 0;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+.title .gold{color:var(--gold)}
+.season{color:#fff;font-weight:700;font-size:11pt}
+.entry{display:inline-block;margin:10px auto 8px;padding:10px 20px;border-radius:12px;border:none;cursor:pointer;font-weight:900;font-size:13pt;color:#fff;background:linear-gradient(90deg,var(--red),#b71c1c);box-shadow:0 4px 14px rgba(255,0,0,.4);transition:transform .2s}
+.entry:hover{transform:scale(1.05)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.chip{background:#fff;border:1px solid var(--blue);color:#0d47a1;padding:5px 8px;border-radius:8px;font-weight:800;font-size:10.5pt;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.chip.badge{background:#fff9db;color:#6b5200;border-color:var(--gold)}
+.section{padding:10px}
+h2.sec{text-align:center;color:var(--blue);font-size:13pt;font-weight:900;margin:0 0 8px}
+.grid-3{display:grid;grid-template-columns:1fr;gap:8px}
+.card{background:#fff;border:1px solid var(--gold);border-radius:10px;padding:8px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.card h3{margin:0 0 3px;color:#8b6a00;font-weight:900;font-size:11pt}
+.card p{margin:0;font-weight:700;color:#1d2f55;font-size:10.5pt}
+.rules{background:#fff;border:1px solid var(--gold);border-radius:10px;padding:8px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.rules ol{padding-left:28px}
+.rules li{margin:6px 0;line-height:1.6;font-size:11pt;color:#1d2f55;word-wrap:break-word}
+.rules li::marker{color:var(--red);font-weight:900}
+.board{background:#eef5ff;border:1px solid var(--blue);border-radius:10px;padding:8px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;border:1px solid #d7e6ff;border-radius:8px;padding:6px 8px;font-weight:800;color:#0a2b63;font-size:10.5pt;margin-bottom:5px}
+.time{color:#3a5e9b;font-size:9pt}
+.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.pcard{background:linear-gradient(160deg,#ffffff,#f5f8ff);border:1px solid var(--gold);border-radius:10px;padding:8px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.pframe{width:70px;height:70px;margin:0 auto 6px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#184b9b,#041b3a);border:2px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pframe img{width:100%;height:100%;object-fit:cover}
+.plabel{font-weight:900;color:#0a2b63;font-size:10.5pt}
+.pstat{font-weight:800;color:#8b6a00;font-size:9.5pt}
+.contact{background:linear-gradient(135deg,#e3f2fd,#ffffff);border:1px solid var(--blue);border-radius:8px;padding:6px;text-align:center;font-weight:900;color:var(--blue);font-size:10pt}
+.footer{text-align:center;background:linear-gradient(90deg,var(--blue),var(--red));color:#fff;font-weight:800;font-size:10pt;padding:8px;border-top:2px solid var(--gold);text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.footer span{color:var(--gold)}
+.toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#061a39;color:#fff;font-weight:800;border:2px solid var(--gold);border-radius:8px;padding:6px 10px;box-shadow:0 6px 16px rgba(0,0,0,.35);display:none;z-index:60;font-size:10pt}
+.whatsapp-float{position:fixed;right:16px;bottom:16px;background:linear-gradient(135deg,#25d366,#128c7e);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.4);cursor:pointer;animation:slideIn 2s infinite alternate}
+@keyframes slideIn{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+.whatsapp-float img{width:30px;height:30px}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="header">
+    <div class="logo-ring"><div class="logo-hole"><img src="20.jpg" alt="LPL Logo"></div></div>
+    <h1 class="title">🏆 <span class="gold">लेदुका (बन्दला)</span> प्रिमियर लीग 🏏</h1>
+    <div class="season">(2025–26)</div>
+    <button class="entry" onclick="entryNow()">ENTRY ₹1100</button>
+    <div class="chips">
+      <div class="chip">📍 स्थान: लेदुका स्कूल</div>
+      <div class="chip">📅 13 नवम्बर से प्रारंभ</div>
+      <div class="chip badge">🎟 8 Teams Only</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="sec">🔥 स्पेशल ऑफ़र्स</h2>
+    <div class="grid-3">
+      <div class="card"><h3>⏰ Early Entry Bonus</h3><p>पहली 3 टीमों को ₹100 की छूट + Toss Advantage Token</p></div>
+      <div class="card"><h3>🏅 Top Scorer Reward</h3><p>Top Scorer को गोल्ड मेडल + ट्रॉफी</p></div>
+      <div class="card"><h3>🏆 Team Spirit Reward</h3><p>हर टीम के अच्छे प्रदर्शन और टीमवर्क के लिए विशेष सम्मान दिया जाएगा।</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="sec">📜 नियम व शर्तें</h2>
+    <div class="rules">
+      <ol>
+        <li>यह टूर्नामेंट 19 वर्ष उम्र तक के खिलाड़ियों के लिए रहेगा।</li>
+        <li>विजेता टीम को ₹3100 और उपविजेता टीम को ₹2100 एवं कप से सम्मानित किया जाएगा।</li>
+        <li>केवल 8 टीमें भाग लेंगी।</li>
+        <li>सभी मैच 10 ओवर के होंगे, और फाइनल मैच 14 ओवर का होगा।</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="sec">✅ Registered Teams</h2>
+    <div class="board">
+      <div class="row"><div>✔︎ Bandla Warriors</div><div class="time">12:20, 8 नव</div></div>
+      <div class="row"><div>✔︎ Leduka Lions</div><div class="time">12:25, 8 नव</div></div>
+      <div class="row"><div>✔︎ Sunrise Strikers</div><div class="time">12:40, 8 नव</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="sec">🌟 Top Performers (2025)</h2>
+    <div class="players">
+      <div class="pcard"><div class="pframe"><img src="players/orange-cap.jpg" alt="Most Runs"></div><div class="plabel">Most Runs</div><div class="pstat">🏏 — Runs: 00</div></div>
+      <div class="pcard"><div class="pframe"><img src="players/purple-cap.jpg" alt="Most Wickets"></div><div class="plabel">Most Wickets</div><div class="pstat">🎯 — Wickets: 00</div></div>
+      <div class="pcard"><div class="pframe"><img src="players/allrounder.jpg" alt="All-Rounder"></div><div class="plabel">Best All-Rounder</div><div class="pstat">⚡ — Runs/Wkts: 00/00</div></div>
+      <div class="pcard"><div class="pframe"><img src="20.jpg" alt="Best Captain"></div><div class="plabel">Best Captain</div><div class="pstat">👑 — Team Leadership</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="sec">📞 Contact Numbers</h2>
+    <div class="grid-3">
+      <div class="contact"><span class="role">अध्यक्ष</span> मनीष कुमार — 6299249859</div>
+      <div class="contact"><span class="role">उपाध्यक्ष</span> शिवम कुमार — 6299249859</div>
+      <div class="contact"><span class="role">सदस्य</span> पियूष कुमार — 6299249859</div>
+    </div>
+  </div>
+
+  <div class="footer">© <span>लेदुका (बन्दला)</span> प्रिमियर लीग | Organized by <span>Kunal Patel</span></div>
+</div>
+
+<div class="toast" id="toast">10s में Telegram खुल जाएगा…</div>
+<div class="whatsapp-float" onclick="openWhatsApp()"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></div>
+<script>
+const TELEGRAM_URL="https://t.me/MrRiTeek";
+const WHATSAPP_URL="https://wa.me/916299249859?text="+encodeURIComponent("नमस्ते कुनाल भाई! मैं LPL Entry के लिए संपर्क कर रहा/रही हूं।");
+function openWhatsApp(){window.location.href=WHATSAPP_URL;}
+function entryNow(){window.location.href=WHATSAPP_URL;
+const toast=document.getElementById('toast');
+toast.style.display='block';
+let countdown=10;
+const tId=setInterval(()=>{
+countdown--;
+toast.textContent=countdown+"s में Telegram खुल जाएगा…";
+if(countdown<=0){
+clearInterval(tId);
+window.location.href=TELEGRAM_URL;
+toast.style.display='none';
+}},1000);}
+</script>
+</body>
+</html>
